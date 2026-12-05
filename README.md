@@ -12,6 +12,30 @@ The part I care about is less the model and more the orchestration, latency and 
 
 ## 🧪 Open Source
 
+### 🕸️ [agent-orchestrator](https://github.com/HimanshuMeena2416/agent-orchestrator)
+
+A deterministic runtime for multi-agent LLM workflows: graph control flow validated at compile time, budgets on steps, wall clock, tokens and cost, typed tools with permission scopes, human-in-the-loop pause and resume, and a span trace you can read. Zero runtime dependencies.
+
+Nodes return writes rather than mutating shared state, and the runner applies them at a barrier in sorted node order once every node in the step has finished — so three agents genuinely run in parallel while the resulting state never depends on which finished first. CI proves it by running the same workflow twice and diffing state, step counts, visit counts and every step's writes. That job failed on its first run and caught `uuid4` task ids leaking randomness into run state, which is exactly what it is for.
+
+`Python` · `asyncio` · `multi-agent` · `graph runtime` · `human-in-the-loop` · `tracing`
+
+### 🔎 [rag-pipeline](https://github.com/HimanshuMeena2416/rag-pipeline)
+
+Retrieval-augmented question answering built so the answer can be checked: hybrid BM25 and vector retrieval fused by reciprocal rank, reranking on coverage and proximity, citations that resolve to character spans in the source file, post-hoc grounding verification, and calibrated abstention.
+
+A citation marker proves the model wrote a reference, not that the passage says what the sentence claims — so every sentence is verified against the passages it cites, and uncited or unsupported claims are surfaced instead of swallowed. The eval harness scores retrieval and answer quality separately and measures abstention in **both** directions, because a system that never says "I don't know" scores well on faithfulness only by never being tested on what it does not know. Deterministic offline embedder and extractive answerer mean `make eval` works on a fresh clone with nothing configured.
+
+`Python` · `BM25` · `hybrid retrieval` · `reranking` · `citations` · `evaluation`
+
+### 🚦 [llm-gateway](https://github.com/HimanshuMeena2416/llm-gateway)
+
+An OpenAI-compatible gateway in front of many providers: model-alias routing with five strategies, retry with jittered backoff, per-provider circuit breaking, two-dimensional token-bucket rate limits, response caching and per-key cost budgets. Point an existing OpenAI client at it and nothing in the calling application changes.
+
+Where `llm-resilience` is the library of primitives, this is the service around them. Auth, routing, cache, rate limits and budgets all sit *above* the retry loop, so a throttled or over-budget caller never reaches an upstream at all. Token limits are charged twice — an estimate before the call, so an over-limit request is refused without spending money, then reconciled against the vendor's actual count afterwards. Faults are injected at the provider boundary rather than mocked, so the failover and circuit-breaker tests exercise the real request loop.
+
+`Python` · `FastAPI` · `routing` · `rate limiting` · `circuit breaker` · `Prometheus`
+
 ### 🛡️ [llm-resilience](https://github.com/HimanshuMeena2416/llm-resilience)
 
 Reliability primitives for LLM API calls — retry with jittered backoff, circuit breaking, API-key rotation with per-key cooldown, bounded concurrency, and cross-provider fallback. Async, provider-agnostic, zero runtime dependencies.
