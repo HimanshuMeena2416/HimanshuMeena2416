@@ -12,6 +12,8 @@ The part I care about is less the model and more the orchestration, latency and 
 
 ## 🧪 Open Source
 
+Reliability, observability and evaluation for LLM systems: an agent runtime, a retrieval pipeline, a gateway, the primitives underneath them, and a reference multi-agent application.
+
 ### 🕸️ [agent-orchestrator](https://github.com/HimanshuMeena2416/agent-orchestrator)
 
 A deterministic runtime for multi-agent LLM workflows: graph control flow validated at compile time, budgets on steps, wall clock, tokens and cost, typed tools with permission scopes, human-in-the-loop pause and resume, and a span trace you can read. Zero runtime dependencies.
@@ -84,7 +86,7 @@ The whole pipeline runs end to end with no API keys and no network, so the archi
 
 ## 🌱 Currently Exploring
 
-Agent evaluation frameworks · reliable and observable AI systems · AI safety and guardrails · enterprise agent architectures · long-term agent memory · autonomous multi-agent collaboration
+AI safety and guardrails · enterprise agent architectures · long-term agent memory · autonomous multi-agent collaboration
 
 ---
 
